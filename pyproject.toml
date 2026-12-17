@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nlsr-opensim"
+version = "1.1.0"
+description = "Plugin-free Python and MATLAB interface for strain-rate-dependent ligament modelling (NLSR) in OpenSim 4.x"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Vidyasagar K E Ch", email = "vidyasagar.ou@gmail.com" },
+    { name = "Arnab Sikidar" },
+]
+requires-python = ">=3.8"
+keywords = ["opensim", "biomechanics", "ligament", "strain-rate", "viscoelasticity", "nlsr", "devita"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy>=1.21",
+    "pandas>=1.3",
+    "matplotlib>=3.4",
+    "scipy>=1.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov"]
+
+[project.urls]
+"Repository" = "https://github.com/VaibhavThkr/nlsr-opensim"
+"Upstream NLSR Plugin" = "https://simtk.org/projects/nlsrv1"
+"OpenSim" = "https://github.com/opensim-org/opensim-core"
+
+[project.scripts]
+nlsr-build-plugin = "nlsr_opensim.builder:main"
+
+[tool.setuptools.package-dir]
+nlsr_opensim = "nlsr_python"
+
+[tool.setuptools.package-data]
+nlsr_opensim = ["cpp_src/*", "bin/*"]

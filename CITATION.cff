@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+title: "nlsr-opensim: A plugin-free Python and MATLAB interface for strain-rate-dependent ligament modelling in OpenSim"
+message: "If you use this software, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "K E Ch"
+    given-names: "Vidyasagar"
+    affiliation: "Department of Biomedical Engineering, University College of Engineering (Autonomous), Osmania University, Hyderabad, Telangana, India"
+    email: "vidyasagar.ou@gmail.com"
+    orcid: "https://orcid.org/0000-0003-0890-0735"
+  - family-names: "Sikidar"
+    given-names: "Arnab"
+version: 1.1.0
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/VaibhavThkr/nlsr-opensim"
+keywords:
+  - opensim
+  - biomechanics
+  - ligament
+  - strain-rate
+  - viscoelasticity
+  - devita-slaughter-model
+  - musculoskeletal-simulation
+references:
+  - type: software
+    title: "NLSR: non-linear strain rate plugin for OpenSim"
+    authors:
+      - family-names: "Sikidar"
+        given-names: "Arnab"
+    year: 2019
+    url: "https://simtk.org/projects/nlsrv1"
+  - type: article
+    title: "Estimation of forces on anterior cruciate ligament in dynamic activities"
+    authors:
+      - family-names: "Sikidar"
+        given-names: "Arnab"
+      - family-names: "Marieswaran"
+        given-names: "M."
+      - family-names: "Kalyanasundaram"
+        given-names: "Dinesh"
+    year: 2021
+    journal: "Biomechanics and Modeling in Mechanobiology"
+    volume: 20
+    start: 1533
+    doi: "10.1007/s10237-021-01461-5"

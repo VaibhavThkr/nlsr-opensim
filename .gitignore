@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OpenSim / MATLAB runtime artifacts
+*.log
+*.asv
+default_*.xml
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
