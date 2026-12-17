@@ -2,13 +2,13 @@
 
 **Self-Contained Python & MATLAB API for Arnab Sikidar's NLSR (Non-Linear Strain Rate) OpenSim Plugin**
 
-The NLSR plugin introduces `NonLinearLigament` — a viscoelastic ligament model that computes strain-rate-dependent forces using the Devita constitutive model.
+The NLSR plugin introduces `NonLinearLigament`: a viscoelastic ligament model that computes strain-rate-dependent forces using the De Vita–Slaughter constitutive model.
 
 `nlsr-opensim` **eliminates traditional OpenSim plugin installation**:
 - **Plugin-Free Mode (Default when no DLL is present):** Runs `NonLinearLigament` models directly on stock OpenSim 4.x (`pip install opensim` or OpenSim MATLAB) with **no C++ compilation, no `osimPlugin.dll`, and no OpenSim GUI setup**.
 - **Bundled C++ Source + One-Command Auto-Builder:** The original NLSR C++ source is bundled inside the package (`nlsr_python/cpp_src/`). If you have an OpenSim 4.x C++ SDK installed and want native C++ speed, run `nlsr-build-plugin` (or `NLSRPlugin.build()`) to compile and bundle `osimPlugin.dll` automatically.
 
-> **Reference:** Sikidar, A. et al. (2020). PLOS ONE. *Plugin for non-linear strain rate behaviour of dense connective tissues.* SimTK: [simtk.org](https://simtk.org)
+> **Reference:** Sikidar, A., & Kalyanasundaram, D. (2019). *An open-source plugin for OpenSim® to model the non-linear behaviour of dense connective tissues of the human knee at variable strain rates.* Computers in Biology and Medicine, 110, 186–195. [doi:10.1016/j.compbiomed.2019.05.021](https://doi.org/10.1016/j.compbiomed.2019.05.021) | SimTK: [simtk.org/projects/nlsrv1](https://simtk.org/projects/nlsrv1)
 
 ---
 
@@ -24,7 +24,7 @@ The NLSR plugin introduces `NonLinearLigament` — a viscoelastic ligament model
 
 ---
 
-## Python — Installation
+## Python: Installation
 
 ```bash
 cd nlsr-opensim
@@ -40,7 +40,7 @@ NLSRPlugin.setup_check()
 
 ---
 
-## Quick Start — Python (Zero Plugin Setup)
+## Quick Start: Python (Zero Plugin Setup)
 
 ```python
 from nlsr_opensim import (
@@ -61,12 +61,15 @@ update_nlsr_params_in_osim(MODEL, "aaUCL", {"resting_length": 0.042, "eta": 75.0
 sim = NLSRSimulation("models/elbow_updated.osim")
 result = sim.configure(final_time=2.0, step_size=0.0005, output_dir="results/").run()
 
+# Or run prescribed kinematics from a .mot trajectory
+res_ik = NLSRSimulation("models/knee.osim").configure(motion_file="flexion_40ms.mot").run()
+
 # 3. Read .sto results
 res = NLSRResults(result.forces_sto)
 tension = res.get_tension("aaUCL")      # pd.Series, time-indexed
 print(tension.describe())
 
-# 4. Plot Devita force-length curve offline (no OpenSim needed)
+# 4. Plot De Vita–Slaughter force-length curve offline (no OpenSim needed)
 plot_force_length_curves(
     alpha=2.0, beta=0.05, eta=50.0, k=300.0,
     max_strain=0.15, resting_length=0.04,
@@ -146,7 +149,7 @@ Plugin-free mode never reports negative ligament tension (a ligament cannot push
 | `.get_all_forces()` | Full `pd.DataFrame` |
 | `.summary()` | Summary statistics (`mean`, `min`, `max`, `std`) |
 
-### Devita Model (Pure Python, No OpenSim Needed)
+### De Vita–Slaughter Model (Pure Python, No OpenSim Needed)
 
 ```python
 from nlsr_opensim.devita import devita_stress, build_force_length_curve
@@ -163,7 +166,7 @@ lambda_vals, force_multiplier = build_force_length_curve(
 
 ---
 
-## MATLAB — Setup & Quick Start
+## MATLAB: Setup & Quick Start
 
 Add `nlsr_matlab/` to your MATLAB path (and configure OpenSim 4.x via `<OpenSim_Install>/Models/Code/Matlab/configureOpenSim.m`):
 
@@ -171,7 +174,7 @@ Add `nlsr_matlab/` to your MATLAB path (and configure OpenSim 4.x via `<OpenSim_
 addpath('nlsr_matlab');
 ```
 
-### Quick Start — MATLAB (No DLL Needed)
+### Quick Start: MATLAB (No DLL Needed)
 
 ```matlab
 % Run simulation directly (auto-uses plugin-free mode if no DLL is found)
@@ -202,7 +205,7 @@ nlsr_plot_curve(p, [0, 0.1, 0.5, 1.0]);
 | `nlsr_set_params(model, name, params)` | Update NLL params on a model |
 | `nlsr_get_params(model, name)` | Read NLL params → struct |
 | `nlsr_add_ligament(model, name, bodyA, locA, bodyB, locB, params)` | Add new NLL to model |
-| `nlsr_devita_stress(α, β, η, ε, ε̇, k)` | Scalar Devita stress (no OpenSim) |
+| `nlsr_devita_stress(α, β, η, ε, ε̇, k)` | Scalar De Vita–Slaughter stress (no OpenSim) |
 | `nlsr_force_length_curve(params, ε̇, n)` | Build `[lambda, force_multiplier]` arrays |
 | `nlsr_plot_curve(params, strainRates)` | Plot force-length at multiple strain rates |
 
